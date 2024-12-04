@@ -1,0 +1,2 @@
+# SelfPrivacy Manual Installer
+
