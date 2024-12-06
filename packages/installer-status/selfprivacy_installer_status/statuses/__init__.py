@@ -5,18 +5,12 @@ from selfprivacy_installer_status.statuses.netsetup import (
 from selfprivacy_installer_status.utils import format_link
 
 import qrcode
-import pty
 
 
 def preparing(msg):
     print("Preparing for SelfPrivacy installation\n")
     if "text" in msg:
         print(msg["text"])
-
-
-def debug(msg):
-    print(msg)
-    pty.spawn("/bin/sh")
 
 
 def ready(msg):
@@ -38,7 +32,6 @@ def ready(msg):
 STATUS_MAP = {
     "preparing": preparing,
     "ready": ready,
-    "debug": debug,
     "netsetup/device-selection": netsetup_device_selection,
     "netsetup/configure-device": netsetup_configure_device,
 }
