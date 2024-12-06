@@ -25,7 +25,7 @@
 
   isoImage = {
     isoBaseName = "sp-installer";
-    volumeID = "sp-installer-${pkgs.system}-${inputs.self.shortRev or "dev"}";
+    volumeID = "sp-${pkgs.system}-${inputs.self.shortRev or "dev"}";
     makeEfiBootable = true;
     makeUsbBootable = true;
     makeBiosBootable = false; # syslinux introduces a lot of problems
