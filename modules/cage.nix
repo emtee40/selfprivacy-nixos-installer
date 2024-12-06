@@ -1,4 +1,8 @@
-{pkgs, self, ...}: let
+{
+  pkgs,
+  self,
+  ...
+}: let
 in {
   environment.systemPackages = [pkgs.foot];
   fonts = {
@@ -14,7 +18,7 @@ in {
     };
   };
   # selfprivacy-nixos-config uses old NixOS release, we need to update this to hardware.graphics once selfprivacy-nixos-config will update nixpkgs revision.
-  hardware.opengl.enable = true;  
+  hardware.opengl.enable = true;
   services.cage = {
     enable = true;
     user = "installer";

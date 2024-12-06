@@ -2,7 +2,11 @@
   description = "SelfPrivacy Installer";
 
   inputs = {
-    selfprivacy-nixos-config.url = "git+https://git.selfprivacy.org/SelfPrivacy/selfprivacy-nixos-config.git";
+    selfprivacy-nixos-template = {
+      url = "git+https://git.selfprivacy.org/SelfPrivacy/selfprivacy-nixos-template.git";
+      inputs.sp-modules.url = "git+https://git.selfprivacy.org/SelfPrivacy/selfprivacy-nixos-template.git?dir=sp-modules";
+    };
+    selfprivacy-nixos-config.follows = "selfprivacy-nixos-template/selfprivacy-nixos-config";
     nixpkgs.follows = "selfprivacy-nixos-config/nixpkgs";
   };
 

@@ -12,11 +12,11 @@
     ./user.nix
     ./installer.nix
   ];
-  
+
   boot.postBootCommands = lib.mkForce ''
     ${config.nix.package.out}/bin/nix-store --load-db < /nix/store/nix-path-registration
   '';
-  
+
   boot.loader.timeout = lib.mkForce 2;
 
   system.nixos = {
