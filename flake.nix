@@ -2,12 +2,15 @@
   description = "SelfPrivacy Installer";
 
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
+    selfprivacy-nixos-config.url = "git+https://git.selfprivacy.org/SelfPrivacy/selfprivacy-nixos-config.git";
+    nixpkgs.follows = "selfprivacy-nixos-config/nixpkgs";
   };
 
   outputs = inputs @ {
     self,
     nixpkgs,
+    selfprivacy-nixos-config,
+    ...
   }: let
     system = "x86_64-linux";
     pkgs = nixpkgs.legacyPackages.${system};

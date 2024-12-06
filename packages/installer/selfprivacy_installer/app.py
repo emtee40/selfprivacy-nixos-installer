@@ -31,19 +31,18 @@ def fastapi_app(token: str):
             [
                 "blkid",
                 "-Jbo",
-                "NAME,PATH,FSAVAIL,FSSIZE,FSTYPE,FSUSED,MOUNTPOINTS,LABEL,UUID,SIZE,MODEL,SERIAL,TYPE,ROTA"
+                "NAME,PATH,FSAVAIL,FSSIZE,FSTYPE,FSUSED,MOUNTPOINTS,LABEL,UUID,SIZE,MODEL,SERIAL,TYPE,ROTA",
             ]
         ).decode("utf-8")
         blkid_json = json.loads(blkid_output)
         return {
-            "installer": {
-                "version": "dev"
-            },
+            "installer": {"version": "dev"},
             "hardware": {
                 "cpu_cores": multiprocessing.cpu_count(),
-                "memory_bytes": os.sysconf('SC_PAGE_SIZE') * os.sysconf('SC_PHYS_PAGES'),
-                "blockdevices": blkid_json["blockdevices"]
-            }
+                "memory_bytes": os.sysconf("SC_PAGE_SIZE")
+                * os.sysconf("SC_PHYS_PAGES"),
+                "blockdevices": blkid_json["blockdevices"],
+            },
         }
 
     return app

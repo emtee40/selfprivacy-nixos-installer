@@ -2,23 +2,66 @@
   "nodes": {
     "nixpkgs": {
       "locked": {
-        "lastModified": 1726937504,
-        "narHash": "sha256-bvGoiQBvponpZh8ClUcmJ6QnsNKw0EMrCQJARK3bI1c=",
+        "lastModified": 1731386116,
+        "narHash": "sha256-lKA770aUmjPHdTaJWnP3yQ9OI1TigenUqVC3wweqZuI=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "9357f4f23713673f310988025d9dc261c20e70c6",
+        "rev": "689fed12a013f56d4c4d3f612489634267d86529",
         "type": "github"
       },
       "original": {
         "owner": "nixos",
-        "ref": "nixos-unstable",
         "repo": "nixpkgs",
         "type": "github"
       }
     },
     "root": {
       "inputs": {
-        "nixpkgs": "nixpkgs"
+        "nixpkgs": [
+          "selfprivacy-nixos-config",
+          "nixpkgs"
+        ],
+        "selfprivacy-nixos-config": "selfprivacy-nixos-config"
+      }
+    },
+    "selfprivacy-api": {
+      "inputs": {
+        "nixpkgs": [
+          "selfprivacy-nixos-config",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1722347757,
+        "narHash": "sha256-zXnhxAnNV3KyLa3BKc1ZMakQdZBj6M3UZ4TIr1cbUSQ=",
+        "ref": "master",
+        "rev": "4cd90d0c93d758fcd931092edd3b68585e24ecb9",
+        "revCount": 1401,
+        "type": "git",
+        "url": "https://git.selfprivacy.org/SelfPrivacy/selfprivacy-rest-api.git"
+      },
+      "original": {
+        "type": "git",
+        "url": "https://git.selfprivacy.org/SelfPrivacy/selfprivacy-rest-api.git"
+      }
+    },
+    "selfprivacy-nixos-config": {
+      "inputs": {
+        "nixpkgs": "nixpkgs",
+        "selfprivacy-api": "selfprivacy-api"
+      },
+      "locked": {
+        "lastModified": 1732887483,
+        "narHash": "sha256-OySsL7zNAkOoabguFo+3ILPb9dUJ4cTSdsl4jw/rvHQ=",
+        "ref": "refs/heads/flakes",
+        "rev": "d830288068f74e0b5d95bec2f56473582e3824ca",
+        "revCount": 321,
+        "type": "git",
+        "url": "https://git.selfprivacy.org/SelfPrivacy/selfprivacy-nixos-config.git"
+      },
+      "original": {
+        "type": "git",
+        "url": "https://git.selfprivacy.org/SelfPrivacy/selfprivacy-nixos-config.git"
       }
     }
   },

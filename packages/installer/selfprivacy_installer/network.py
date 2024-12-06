@@ -4,6 +4,7 @@ import aiohttp
 import os
 import asyncio
 
+
 async def configure_network() -> tuple[str, str]:  # device name, ip address
     device = None
 
