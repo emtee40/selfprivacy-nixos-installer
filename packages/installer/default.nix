@@ -12,6 +12,7 @@ pythonPackages.buildPythonPackage {
     netifaces
     aiohttp
     fastapi
+    pydantic
     uvicorn
   ];
   pythonImportsCheck = ["selfprivacy_installer"];

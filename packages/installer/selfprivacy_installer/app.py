@@ -3,6 +3,7 @@ import socket
 import asyncio
 import random
 import string
+import typing
 from fastapi import FastAPI, Request, HTTPException
 import uvicorn
 import multiprocessing
@@ -10,10 +11,13 @@ import os
 import json
 import subprocess
 from systemd.daemon import listen_fds
+from pydantic import BaseModel
 from selfprivacy_installer.status import status_worker, status_message
 from selfprivacy_installer.network import configure_network
 from selfprivacy_installer.ca import generate_cert
 
+class InstallationManifest(BaseModel):
+    diskoConfiguration: typing.Any
 
 def fastapi_app(token: str):
     app = FastAPI()
@@ -44,6 +48,20 @@ def fastapi_app(token: str):
                 "blockdevices": blkid_json["blockdevices"],
             },
         }
+
+    @app.post("/v1/install")
+    async def post_v1_install(manifest: InstallationManifest):
+        await status_message({"type": "progress", "text": "Preparing for disk partitioning..."})
+        f = open("/run/disko-config.nix", "x")
+        f.write(json.dumps(manifest.diskoConfiguration))
+        f.close()
+
+        await status_message({"type": "progress", "text": "Applying disko configuration..."})
+
+        disko_format = subprocess.run(["disko", "--mode", "destroy,format,mount", "/etc/sp-installer/apply-disko.nix", "--yes-wipe-all-disks"])
+        disko_format.check_returncode() # TODO: Process errors properly
+
+        return {}
 
     return app
 

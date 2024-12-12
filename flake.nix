@@ -7,6 +7,8 @@
       inputs.sp-modules.url = "git+https://git.selfprivacy.org/SelfPrivacy/selfprivacy-nixos-template.git?dir=sp-modules";
     };
     selfprivacy-nixos-config.follows = "selfprivacy-nixos-template/selfprivacy-nixos-config";
+    disko.url = "github:nix-community/disko";
+    disko.inputs.nixpkgs.follows = "selfprivacy-nixos-config/nixpkgs";
     nixpkgs.follows = "selfprivacy-nixos-config/nixpkgs";
   };
 

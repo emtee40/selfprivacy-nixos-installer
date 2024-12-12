@@ -28,10 +28,16 @@ def ready(msg):
         f"If you can't scan QR Code, open this URL via SelfPrivacy app (everything is lowercase):\n\n> {format_link(install_url)}"
     )
 
+def progress(msg):
+    print("Installation progress:\n\n")
+
+    print(msg.text)
+
 
 STATUS_MAP = {
     "preparing": preparing,
     "ready": ready,
+    "progress": progress,
     "netsetup/device-selection": netsetup_device_selection,
     "netsetup/configure-device": netsetup_configure_device,
 }
