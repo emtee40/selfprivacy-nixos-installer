@@ -9,10 +9,12 @@ term_original_mode = termios.tcgetattr(stdin)
 def clear_screen():
     print("\033c", end="")
 
+
 def format_link(string: str):
-    BLUE = '\033[94m'
-    CLEAR = '\033[0m'
+    BLUE = "\033[94m"
+    CLEAR = "\033[0m"
     return f"{BLUE}{string}{CLEAR}"
+
 
 def hide_echo():
     mode = copy.deepcopy(term_original_mode)

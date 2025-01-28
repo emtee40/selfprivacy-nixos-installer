@@ -1,8 +1,9 @@
+from ipaddress import IPv4Address
 import subprocess
 import os
 
 
-async def generate_cert(ip: str):
+async def generate_cert(ip: IPv4Address):
     os.system(
         f"mkcert -cert-file /run/sp-ca/cert.crt -key-file /run/sp-ca/key.pem {ip}"
     )

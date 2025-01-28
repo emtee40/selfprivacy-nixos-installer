@@ -1,23 +1,56 @@
 from selfprivacy_installer.status import status_question, status_message
+from selfprivacy_installer.error import fatal
+
 import netifaces
 import aiohttp
 import os
 import asyncio
 
+from ipaddress import IPv4Address, IPv4Network
+from dataclasses import dataclass
 
-async def configure_network() -> tuple[str, str]:  # device name, ip address
-    device = None
+
+@dataclass
+class NetworkManualConfiguration:
+    gateway: IPv4Address
+
+
+@dataclass
+class NetworkConfiguration:
+    active_ifname: str
+    ip: IPv4Address
+    network: IPv4Network
+    ether: str
+    configured_via_dhcp: bool
+    manual_configuration: NetworkManualConfiguration | None
+
+
+async def configure_network() -> NetworkConfiguration:
+    device: NetworkConfiguration | None = None
 
     def get_interfaces():
         return list(filter(lambda x: x != "lo", netifaces.interfaces()))
 
-    def get_first_if_with_ip():
+    def get_first_iface_with_ip():
         interfaces = get_interfaces()
         for interface in interfaces:
             addresses = netifaces.ifaddresses(interface)
-            if netifaces.AF_INET in addresses:
+            if netifaces.AF_INET in addresses and netifaces.AF_LINK in addresses:
+                af_inet = addresses[netifaces.AF_INET][0]
+                ip = af_inet["addr"]
+                netmask = af_inet["netmask"]
+                network = IPv4Network(f"{ip}/{netmask}", strict=False)
+
                 nonlocal device
-                device = (interface, addresses[netifaces.AF_INET][0]["addr"])
+                device = NetworkConfiguration(
+                    active_ifname=interface,
+                    ip=IPv4Address(ip),
+                    network=network,
+                    ether=addresses[netifaces.AF_LINK][0]["addr"],
+                    configured_via_dhcp=True,
+                    manual_configuration=None,
+                )
+
                 break
 
     for i in range(1, 61):
@@ -29,17 +62,12 @@ async def configure_network() -> tuple[str, str]:  # device name, ip address
         await asyncio.sleep(1)
 
     if len(get_interfaces()) == 0:
-        await status_message(
-            {
-                "type": "preparing",
-                "text": "Cannot find any network devices, shutting down in 10 seconds...",
-            }
+        await fatal(
+            "Cannot find any network devices",
         )
-        await asyncio.sleep(10)
-        os.system("systemctl poweroff")
 
     for i in range(1, 16):
-        get_first_if_with_ip()
+        get_first_iface_with_ip()
         if device != None:
             break
         await status_message(
@@ -65,18 +93,41 @@ async def configure_network() -> tuple[str, str]:  # device name, ip address
                 )
             )["interface"]
 
+        interface_to_configure = str(interface_to_configure)
+
+        interface_addresses = netifaces.ifaddresses(interface_to_configure)
+        if not netifaces.AF_LINK in interface_addresses:
+            await fatal(
+                f"Network interface {interface_to_configure} doesn't have MAC address assigned"
+            )
+        ether_address = interface_addresses[netifaces.AF_LINK][0]["addr"]
+
         config = await status_question(
             {"type": "netsetup/configure-device", "interface": interface_to_configure}
         )
 
+        ip = IPv4Address(config["ip"])
+        gateway = IPv4Address(config["gateway"])
+        network = IPv4Network(f"{ip}/{config['netmask']}", strict=False)
+
+        assert ip in network
+        assert gateway in network
+
         os.system(
-            f"ip address add {config['ip_addr']}/{config['netmask']} broadcast + dev {interface_to_configure}"
+            f"ip address add {ip}/{network.prefixlen} broadcast + dev {interface_to_configure}"
         )
-        os.system(f"route add default gw {config['gateway']} {interface_to_configure}")
+        os.system(f"route add default gw {gateway} {interface_to_configure}")
 
-        device = (str(interface_to_configure), str(config["ip_addr"]))
+        device = NetworkConfiguration(
+            active_ifname=interface_to_configure,
+            ip=ip,
+            network=network,
+            ether=ether_address,
+            configured_via_dhcp=False,
+            manual_configuration=NetworkManualConfiguration(gateway=gateway),
+        )
 
-    # Now network should be UP. Let's check that by requesting selfprivacy.org
+    # Now network should be UP. Let's check that by requesting cache.nixos.org
 
     timeout = 0
 
@@ -93,21 +144,16 @@ async def configure_network() -> tuple[str, str]:  # device name, ip address
             timeout=aiohttp.ClientTimeout(total=60)
         ) as session:
             try:
-                async with session.get("https://selfprivacy.org") as resp:
+                async with session.get("https://cache.nixos.org") as _:
                     await status_message(
                         {"type": "preparing", "text": "Network connection established"}
                     )
                     break
             except:
                 if attempt == 4:
-                    await status_message(
-                        {
-                            "type": "preparing",
-                            "text": "Failed to fetch selfprivacy.org, shutting down in 10 seconds...",
-                        }
+                    await fatal(
+                        "Failed to estabilish network connection. SelfPrivacy installer cannot access https://cache.nixos.org."
                     )
-                    await asyncio.sleep(10)
-                    os.system("systemctl poweroff")
                 else:
                     if attempt == 0:
                         timeout = 5

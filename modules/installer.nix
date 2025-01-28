@@ -2,8 +2,13 @@
   pkgs,
   self,
   inputs,
+  lib,
   ...
 }: {
+  nix.settings.experimental-features = ["nix-command" "flakes"];
+
+  networking.firewall.allowedTCPPorts = [ 443 ];
+
   systemd.services.sp-installer-ca = {
     enable = true;
     unitConfig = {
@@ -23,8 +28,11 @@
     enable = true;
     description = "SelfPrivacy Installer daemon";
     path = [
+      pkgs.git
       pkgs.mkcert
       pkgs.openssl
+      pkgs.util-linux
+      pkgs.nixos-install-tools
       inputs.disko.packages.${pkgs.system}.disko
     ];
     environment.CAROOT = "/run/sp-ca";
@@ -47,9 +55,11 @@
 
   environment.etc = {
     "sp-installer/nixos-template".source = inputs.selfprivacy-nixos-template;
+    "sp-installer/nixos-release".source = pkgs.writeText "nixos-release" lib.trivial.release;
+    "sp-installer/system".source = pkgs.writeText "nix-system" pkgs.system;
     "sp-installer/apply-disko.nix".source = pkgs.writeText "apply-disko" ''
       {
-        disko = builtins.fromJSON (builtins.readFile /run/disko-config.nix);
+        disko = builtins.fromJSON (builtins.readFile /run/disko-config.json);
       }
     '';
   };

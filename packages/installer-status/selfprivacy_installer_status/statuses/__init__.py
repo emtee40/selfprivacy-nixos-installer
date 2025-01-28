@@ -2,7 +2,7 @@ from selfprivacy_installer_status.statuses.netsetup import (
     netsetup_device_selection,
     netsetup_configure_device,
 )
-from selfprivacy_installer_status.utils import format_link
+from selfprivacy_installer_status.utils import format_link, installer_input
 
 import qrcode
 
@@ -28,16 +28,30 @@ def ready(msg):
         f"If you can't scan QR Code, open this URL via SelfPrivacy app (everything is lowercase):\n\n> {format_link(install_url)}"
     )
 
+
 def progress(msg):
     print("Installation progress:\n\n")
 
     print(msg.text)
 
 
+def fatal(msg):
+    print("Fatal error:\n\n")
+
+    print(msg.text)
+
+    print()
+
+    _ = installer_input("Press enter to shutdown...")
+
+    return {}
+
+
 STATUS_MAP = {
     "preparing": preparing,
     "ready": ready,
     "progress": progress,
+    "fatal": fatal,
     "netsetup/device-selection": netsetup_device_selection,
     "netsetup/configure-device": netsetup_configure_device,
 }

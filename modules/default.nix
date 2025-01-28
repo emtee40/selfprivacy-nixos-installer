@@ -32,5 +32,11 @@
     efiSplashImage = ../assets/background.png; # TODO: Fix. Doesn't work in GRUB some reason.
   };
 
+  virtualisation.vmVariant = {
+    virtualisation.forwardPorts = [
+      { from = "host"; host.port = 4433; guest.port = 443; }
+    ];
+  };
+
   system.stateVersion = "24.11";
 }

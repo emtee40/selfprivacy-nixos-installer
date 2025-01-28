@@ -14,6 +14,7 @@ pythonPackages.buildPythonPackage {
     fastapi
     pydantic
     uvicorn
+    websockets
   ];
   pythonImportsCheck = ["selfprivacy_installer"];
   doCheck = false;

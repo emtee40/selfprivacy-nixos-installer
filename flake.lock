@@ -3,11 +3,11 @@
     "bitwarden": {
       "locked": {
         "dir": "sp-modules/bitwarden",
-        "lastModified": 1731596470,
-        "narHash": "sha256-umm3dlYlEZR5LweRHGhSN/tFd9dC9vazIrP+2hPb1SY=",
+        "lastModified": 1735062919,
+        "narHash": "sha256-Go+2yTeH4TlHxxta5xYm7Pou2CQl/nX69QIDgo4RaSY=",
         "ref": "flakes",
-        "rev": "36979ff20cfc93c88a2f7b3d7db224170866f8d0",
-        "revCount": 320,
+        "rev": "a13a9fe839f94d53d05bff17a15588716e317638",
+        "revCount": 336,
         "type": "git",
         "url": "https://git.selfprivacy.org/SelfPrivacy/selfprivacy-nixos-config.git?dir=sp-modules/bitwarden"
       },
@@ -42,11 +42,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1733168902,
-        "narHash": "sha256-8dupm9GfK+BowGdQd7EHK5V61nneLfr9xR6sc5vtDi0=",
+        "lastModified": 1737038063,
+        "narHash": "sha256-rMEuiK69MDhjz1JgbaeQ9mBDXMJ2/P8vmOYRbFndXsk=",
         "owner": "nix-community",
         "repo": "disko",
-        "rev": "785c1e02c7e465375df971949b8dcbde9ec362e5",
+        "rev": "bf0abfde48f469c256f2b0f481c6281ff04a5db2",
         "type": "github"
       },
       "original": {
@@ -74,11 +74,11 @@
     "gitea": {
       "locked": {
         "dir": "sp-modules/gitea",
-        "lastModified": 1731596470,
-        "narHash": "sha256-umm3dlYlEZR5LweRHGhSN/tFd9dC9vazIrP+2hPb1SY=",
+        "lastModified": 1735062919,
+        "narHash": "sha256-Go+2yTeH4TlHxxta5xYm7Pou2CQl/nX69QIDgo4RaSY=",
         "ref": "flakes",
-        "rev": "36979ff20cfc93c88a2f7b3d7db224170866f8d0",
-        "revCount": 320,
+        "rev": "a13a9fe839f94d53d05bff17a15588716e317638",
+        "revCount": 336,
         "type": "git",
         "url": "https://git.selfprivacy.org/SelfPrivacy/selfprivacy-nixos-config.git?dir=sp-modules/gitea"
       },
@@ -92,11 +92,11 @@
     "jitsi-meet": {
       "locked": {
         "dir": "sp-modules/jitsi-meet",
-        "lastModified": 1731596470,
-        "narHash": "sha256-umm3dlYlEZR5LweRHGhSN/tFd9dC9vazIrP+2hPb1SY=",
+        "lastModified": 1735062919,
+        "narHash": "sha256-Go+2yTeH4TlHxxta5xYm7Pou2CQl/nX69QIDgo4RaSY=",
         "ref": "flakes",
-        "rev": "36979ff20cfc93c88a2f7b3d7db224170866f8d0",
-        "revCount": 320,
+        "rev": "a13a9fe839f94d53d05bff17a15588716e317638",
+        "revCount": 336,
         "type": "git",
         "url": "https://git.selfprivacy.org/SelfPrivacy/selfprivacy-nixos-config.git?dir=sp-modules/jitsi-meet"
       },
@@ -132,11 +132,11 @@
     "monitoring": {
       "locked": {
         "dir": "sp-modules/monitoring",
-        "lastModified": 1731596470,
-        "narHash": "sha256-umm3dlYlEZR5LweRHGhSN/tFd9dC9vazIrP+2hPb1SY=",
+        "lastModified": 1735062919,
+        "narHash": "sha256-Go+2yTeH4TlHxxta5xYm7Pou2CQl/nX69QIDgo4RaSY=",
         "ref": "flakes",
-        "rev": "36979ff20cfc93c88a2f7b3d7db224170866f8d0",
-        "revCount": 320,
+        "rev": "a13a9fe839f94d53d05bff17a15588716e317638",
+        "revCount": 336,
         "type": "git",
         "url": "https://git.selfprivacy.org/SelfPrivacy/selfprivacy-nixos-config.git?dir=sp-modules/monitoring"
       },
@@ -150,11 +150,11 @@
     "nextcloud": {
       "locked": {
         "dir": "sp-modules/nextcloud",
-        "lastModified": 1731596470,
-        "narHash": "sha256-umm3dlYlEZR5LweRHGhSN/tFd9dC9vazIrP+2hPb1SY=",
+        "lastModified": 1735062919,
+        "narHash": "sha256-Go+2yTeH4TlHxxta5xYm7Pou2CQl/nX69QIDgo4RaSY=",
         "ref": "flakes",
-        "rev": "36979ff20cfc93c88a2f7b3d7db224170866f8d0",
-        "revCount": 320,
+        "rev": "a13a9fe839f94d53d05bff17a15588716e317638",
+        "revCount": 336,
         "type": "git",
         "url": "https://git.selfprivacy.org/SelfPrivacy/selfprivacy-nixos-config.git?dir=sp-modules/nextcloud"
       },
@@ -167,11 +167,11 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1731386116,
-        "narHash": "sha256-lKA770aUmjPHdTaJWnP3yQ9OI1TigenUqVC3wweqZuI=",
+        "lastModified": 1734835170,
+        "narHash": "sha256-JG6n9tQET7ZLjvwjH9BdYE6pES/Alcduxv2FDXliuBM=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "689fed12a013f56d4c4d3f612489634267d86529",
+        "rev": "6df924734e1b626efd70925545de844b1c25246f",
         "type": "github"
       },
       "original": {
@@ -213,11 +213,11 @@
     "ocserv": {
       "locked": {
         "dir": "sp-modules/ocserv",
-        "lastModified": 1731596470,
-        "narHash": "sha256-umm3dlYlEZR5LweRHGhSN/tFd9dC9vazIrP+2hPb1SY=",
+        "lastModified": 1735062919,
+        "narHash": "sha256-Go+2yTeH4TlHxxta5xYm7Pou2CQl/nX69QIDgo4RaSY=",
         "ref": "flakes",
-        "rev": "36979ff20cfc93c88a2f7b3d7db224170866f8d0",
-        "revCount": 320,
+        "rev": "a13a9fe839f94d53d05bff17a15588716e317638",
+        "revCount": 336,
         "type": "git",
         "url": "https://git.selfprivacy.org/SelfPrivacy/selfprivacy-nixos-config.git?dir=sp-modules/ocserv"
       },
@@ -231,11 +231,11 @@
     "pleroma": {
       "locked": {
         "dir": "sp-modules/pleroma",
-        "lastModified": 1731596470,
-        "narHash": "sha256-umm3dlYlEZR5LweRHGhSN/tFd9dC9vazIrP+2hPb1SY=",
+        "lastModified": 1735062919,
+        "narHash": "sha256-Go+2yTeH4TlHxxta5xYm7Pou2CQl/nX69QIDgo4RaSY=",
         "ref": "flakes",
-        "rev": "36979ff20cfc93c88a2f7b3d7db224170866f8d0",
-        "revCount": 320,
+        "rev": "a13a9fe839f94d53d05bff17a15588716e317638",
+        "revCount": 336,
         "type": "git",
         "url": "https://git.selfprivacy.org/SelfPrivacy/selfprivacy-nixos-config.git?dir=sp-modules/pleroma"
       },
@@ -263,11 +263,11 @@
     "roundcube": {
       "locked": {
         "dir": "sp-modules/roundcube",
-        "lastModified": 1731596470,
-        "narHash": "sha256-umm3dlYlEZR5LweRHGhSN/tFd9dC9vazIrP+2hPb1SY=",
+        "lastModified": 1735062919,
+        "narHash": "sha256-Go+2yTeH4TlHxxta5xYm7Pou2CQl/nX69QIDgo4RaSY=",
         "ref": "flakes",
-        "rev": "36979ff20cfc93c88a2f7b3d7db224170866f8d0",
-        "revCount": 320,
+        "rev": "a13a9fe839f94d53d05bff17a15588716e317638",
+        "revCount": 336,
         "type": "git",
         "url": "https://git.selfprivacy.org/SelfPrivacy/selfprivacy-nixos-config.git?dir=sp-modules/roundcube"
       },
@@ -287,11 +287,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1722347757,
-        "narHash": "sha256-zXnhxAnNV3KyLa3BKc1ZMakQdZBj6M3UZ4TIr1cbUSQ=",
+        "lastModified": 1735059871,
+        "narHash": "sha256-1UExQNlKFXPv+D7HEAICElIVitl8yU920Ox83qF9hAY=",
         "ref": "master",
-        "rev": "4cd90d0c93d758fcd931092edd3b68585e24ecb9",
-        "revCount": 1401,
+        "rev": "043d280d53fc56a2cd4f60a12f1d7ccf03ec2f78",
+        "revCount": 1474,
         "type": "git",
         "url": "https://git.selfprivacy.org/SelfPrivacy/selfprivacy-rest-api.git"
       },
@@ -306,11 +306,11 @@
         "selfprivacy-api": "selfprivacy-api"
       },
       "locked": {
-        "lastModified": 1731596470,
-        "narHash": "sha256-umm3dlYlEZR5LweRHGhSN/tFd9dC9vazIrP+2hPb1SY=",
+        "lastModified": 1735062919,
+        "narHash": "sha256-Go+2yTeH4TlHxxta5xYm7Pou2CQl/nX69QIDgo4RaSY=",
         "ref": "flakes",
-        "rev": "36979ff20cfc93c88a2f7b3d7db224170866f8d0",
-        "revCount": 320,
+        "rev": "a13a9fe839f94d53d05bff17a15588716e317638",
+        "revCount": 336,
         "type": "git",
         "url": "https://git.selfprivacy.org/SelfPrivacy/selfprivacy-nixos-config.git"
       },
@@ -325,11 +325,11 @@
         "sp-modules": "sp-modules"
       },
       "locked": {
-        "lastModified": 1731596862,
-        "narHash": "sha256-bCGCofEoibWXclBFleuOTDJV7sUT5A4GdFtsRjL5QBA=",
+        "lastModified": 1735063176,
+        "narHash": "sha256-ZFY+E3tkjO5r7jiSB3ftcsnM2pRFyyk9ZO2by4RlqNQ=",
         "ref": "refs/heads/master",
-        "rev": "4dec2699bb4f47fc576a64076c1617660cf4c561",
-        "revCount": 124,
+        "rev": "643b440a3c526824b2b8e7c058b08c10b46cb31d",
+        "revCount": 126,
         "type": "git",
         "url": "https://git.selfprivacy.org/SelfPrivacy/selfprivacy-nixos-template.git"
       },
@@ -344,11 +344,11 @@
       },
       "locked": {
         "dir": "sp-modules/simple-nixos-mailserver",
-        "lastModified": 1731596470,
-        "narHash": "sha256-umm3dlYlEZR5LweRHGhSN/tFd9dC9vazIrP+2hPb1SY=",
+        "lastModified": 1735062919,
+        "narHash": "sha256-Go+2yTeH4TlHxxta5xYm7Pou2CQl/nX69QIDgo4RaSY=",
         "ref": "flakes",
-        "rev": "36979ff20cfc93c88a2f7b3d7db224170866f8d0",
-        "revCount": 320,
+        "rev": "a13a9fe839f94d53d05bff17a15588716e317638",
+        "revCount": 336,
         "type": "git",
         "url": "https://git.selfprivacy.org/SelfPrivacy/selfprivacy-nixos-config.git?dir=sp-modules/simple-nixos-mailserver"
       },
@@ -373,11 +373,11 @@
       },
       "locked": {
         "dir": "sp-modules",
-        "lastModified": 1731596862,
-        "narHash": "sha256-bCGCofEoibWXclBFleuOTDJV7sUT5A4GdFtsRjL5QBA=",
+        "lastModified": 1735063176,
+        "narHash": "sha256-ZFY+E3tkjO5r7jiSB3ftcsnM2pRFyyk9ZO2by4RlqNQ=",
         "ref": "refs/heads/master",
-        "rev": "4dec2699bb4f47fc576a64076c1617660cf4c561",
-        "revCount": 124,
+        "rev": "643b440a3c526824b2b8e7c058b08c10b46cb31d",
+        "revCount": 126,
         "type": "git",
         "url": "https://git.selfprivacy.org/SelfPrivacy/selfprivacy-nixos-template.git?dir=sp-modules"
       },
