@@ -1,4 +1,3 @@
-from enum import STRICT
 import ipaddress
 
 from selfprivacy_installer_status.utils import clear_screen, installer_input
