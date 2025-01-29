@@ -1,0 +1,13 @@
+name: Build and deploy ISO file
+on: [push]
+
+jobs:
+  Explore-Gitea-Actions:
+    runs-on: x64
+    steps:
+      - name: Check out repository code
+        uses: actions/checkout@v4
+      - name: Build ISO
+        run: |
+          cd ${{ gitea.workspace }}
+          nix build .#iso -Lv --show-trace
