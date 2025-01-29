@@ -2,7 +2,7 @@ name: Build and deploy ISO file
 on: [push]
 
 jobs:
-  Explore-Gitea-Actions:
+  iso:
     runs-on: x64
     steps:
       - name: Check out repository code
