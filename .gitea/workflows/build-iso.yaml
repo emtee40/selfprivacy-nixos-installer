@@ -11,3 +11,13 @@ jobs:
         run: |
           cd ${{ gitea.workspace }}
           nix build .#iso -Lv --show-trace
+      - name: Deploy image to the selfprivacy.org
+        run: |
+          ID=$(date +%s)
+          echo "$SSH_PRIVATE_KEY" > ssh_key
+          scp -i ssh_key -oStrictHostKeyChecking=no -oUserKnownHostsFile=/dev/null result/iso/sp-installer.iso deployer@selfprivacy.org:/var/www/selfprivacy.org/installer-$ID.iso
+          ssh -i ssh_key deployer@selfprivacy.org "rm /var/www/selfprivacy.org/installer.iso"
+          ssh -i ssh_key deployer@selfprivacy.org "mv /var/www/selfprivacy.org/installer-$ID.iso /var/www/selfprivacy.org/installer.iso"
+          rm ssh_key
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
