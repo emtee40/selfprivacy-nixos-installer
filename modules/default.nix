@@ -13,14 +13,22 @@
     ./installer.nix
   ];
 
-  boot.postBootCommands = lib.mkForce ''
-    ${config.nix.package.out}/bin/nix-store --load-db < /nix/store/nix-path-registration
-  '';
-
   boot.loader.timeout = lib.mkForce 2;
 
-  system.nixos = {
-    label = lib.mkForce "sp-installer-${inputs.self.rev or "dev"}";
+  nix = {
+    package = pkgs.nixVersions.latest;
+    nixPath = lib.mapAttrsToList (key: value: "${key}=${value.to.path}") config.nix.registry;
+
+    settings = {
+      # Don't fetch flake-registry.json from github every time when trying to use any nix v3 command.
+      flake-registry = pkgs.writeText "flake-registry.json" (builtins.toJSON {
+        flakes = [];
+        version = 2;
+      });
+      experimental-features = ["nix-command" "flakes"];
+      allowed-users = ["root" "sp-installer"];
+      trusted-users = ["root" "sp-installer"];
+    };
   };
 
   isoImage = {
@@ -34,7 +42,11 @@
 
   virtualisation.vmVariant = {
     virtualisation.forwardPorts = [
-      { from = "host"; host.port = 4433; guest.port = 443; }
+      {
+        from = "host";
+        host.port = 4433;
+        guest.port = 443;
+      }
     ];
   };
 

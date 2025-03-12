@@ -131,6 +131,10 @@ async def configure_network() -> NetworkConfiguration:
 
     timeout = 0
 
+    # We don't have internet in NixOS tests, but we have all required paths in installation closure.
+    if "TEST" in os.environ:
+        return device
+
     for attempt in range(5):
         await status_message(
             {

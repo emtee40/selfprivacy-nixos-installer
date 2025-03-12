@@ -3,19 +3,19 @@
 
   inputs = {
     selfprivacy-nixos-template = {
-      url = "git+https://git.selfprivacy.org/SelfPrivacy/selfprivacy-nixos-template.git";
-      inputs.sp-modules.url = "git+https://git.selfprivacy.org/SelfPrivacy/selfprivacy-nixos-template.git?dir=sp-modules";
+      url = "git+https://git.selfprivacy.org/nhnn/selfprivacy-nixos-template.git?ref=nhnn/use-call-flake";
     };
     selfprivacy-nixos-config.follows = "selfprivacy-nixos-template/selfprivacy-nixos-config";
     disko.url = "github:nix-community/disko";
     disko.inputs.nixpkgs.follows = "selfprivacy-nixos-config/nixpkgs";
     nixpkgs.follows = "selfprivacy-nixos-config/nixpkgs";
+    nixpkgs-tests.url = "github:nixos/nixpkgs/nixos-unstable";
+    call-flake.follows = "selfprivacy-nixos-config/call-flake";
   };
 
   outputs = inputs @ {
     self,
     nixpkgs,
-    selfprivacy-nixos-config,
     ...
   }: let
     system = "x86_64-linux";
@@ -38,6 +38,10 @@
         }
         ./modules/default.nix
       ];
+    };
+    checks.x86_64-linux = import ./tests {
+      inherit pkgs inputs;
+      installer = self.nixosConfigurations.default;
     };
     packages.x86_64-linux = {
       installer-status = pkgs.callPackage ./packages/installer-status/default.nix {

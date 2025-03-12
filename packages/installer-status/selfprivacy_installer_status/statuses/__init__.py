@@ -30,15 +30,15 @@ def ready(msg):
 
 
 def progress(msg):
-    print("Installation progress:\n\n")
+    print("Installation progress:\n")
 
-    print(msg.text)
+    print(msg["text"])
 
 
 def fatal(msg):
     print("Fatal error:\n\n")
 
-    print(msg.text)
+    print(msg["text"])
 
     print()
 
