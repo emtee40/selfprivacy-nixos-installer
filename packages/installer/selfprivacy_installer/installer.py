@@ -33,6 +33,7 @@ class InstallationManifest(BaseModel):
     systemPartitionLabel: str
     volumeLabels: typing.List[str]
     hostname: str
+    timezone: str
     domain: str
     rootSshKeys: list[str]
     user: InstallationUserManifest
@@ -154,6 +155,7 @@ async def installation_task(manifest: InstallationManifest, network_cfg: Network
             "server": {
                 "provider": "OTHER",
             },
+            "timezone": manifest.timezone,
             "domain": manifest.domain,
             "hostname": manifest.hostname,
             "username": manifest.user.username,

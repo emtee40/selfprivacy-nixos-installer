@@ -145,6 +145,7 @@ in
                   "rootSshKeys": [
                     ""  # This is a hack.
                   ],
+                  "timezone": "Europe/Uzhgorod",
                   "user": {
                     "username": "placeholder",
                     "hashedPassword": "$6$aaaaaaaaaaaaaaa$aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
