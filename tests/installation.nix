@@ -23,17 +23,21 @@ in
 
       nix.settings.substitute = false; # make test a bit faster
 
-    services.openssh = {
-      enable = true;
-      settings = {
-        PermitRootLogin = "yes";
-        PermitEmptyPasswords = "yes";
+      services.openssh = {
+        enable = true;
+        settings = {
+          PermitRootLogin = "yes";
+          PermitEmptyPasswords = "yes";
+        };
       };
-    };
-    security.pam.services.sshd.allowNullPassword = true;
-    virtualisation.forwardPorts = [
-      { from = "host"; host.port = 2222; guest.port = 22; }
-    ];
+      security.pam.services.sshd.allowNullPassword = true;
+      virtualisation.forwardPorts = [
+        {
+          from = "host";
+          host.port = 2222;
+          guest.port = 22;
+        }
+      ];
     };
     nodes.client = {
       pkgs,
@@ -50,7 +54,7 @@ in
               requests
               websockets
             ];
-            flakeIgnore = [ "E501" "E121" ];
+            flakeIgnore = ["E501" "E121"];
             #doCheck = false;
           }
           ''
